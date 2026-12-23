@@ -1,0 +1,99 @@
+/* ==========================================================================
+   PharmaGo — Design Tokens (source : pharmago_design_system.md)
+   Palette claire haute lisibilité WCAG AA · Vert profond, Sauge & Crème
+   ========================================================================== */
+
+:root {
+  /* Couleurs de marque */
+  --color-primary: #456653;
+  --color-primary-hover: #385544;
+  --color-primary-active: #2e4638;
+  --color-on-primary: #FFFFFF;
+
+  --color-sage: #789985;
+  --color-soft-sage: #DCE8DF;
+  --color-on-soft-sage: #23312A;
+
+  /* Surfaces & Fonds */
+  --color-surface: #F8F5F0;
+  --color-surface-card: #FFFFFF;
+  --color-surface-beige: #EDE4DA;
+  --color-surface-beige-hover: #E5D9CC;
+  --color-surface-nude: #E8D5CC;
+  --color-surface-nude-soft: #F3E6E0;
+
+  /* Textes */
+  --color-text: #23312A;
+  --color-text-secondary: #5F6B64;
+  --color-text-muted: #727F78;
+
+  /* Bordures */
+  --color-outline: #D5CCC2;
+  --color-outline-soft: #E8E0D7;
+  --color-outline-strong: #789985;
+
+  /* Statuts sémantiques (toujours associés à une icône + libellé) */
+  --color-available: #3F7D55;
+  --color-available-tint: #E6F2EA;
+  --color-on-available: #FFFFFF;
+
+  --color-low: #9A6412;
+  --color-low-tint: #FDF3E3;
+  --color-on-low: #FFFFFF;
+
+  --color-out: #B04A3F;
+  --color-out-tint: #FAECEB;
+  --color-on-out: #FFFFFF;
+
+  /* Typographie */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-arabic: 'Cairo', 'Tajawal', 'Inter', sans-serif;
+
+  --text-display-lg: 2.25rem;      /* 36px */
+  --text-display-mobile: 1.75rem;  /* 28px */
+  --text-headline-lg: 1.75rem;     /* 28px */
+  --text-headline-md: 1.25rem;     /* 20px */
+  --text-title-md: 1.125rem;       /* 18px */
+  --text-body: 1rem;               /* 16px — minimum strict */
+  --text-label-lg: 1rem;           /* 16px */
+  --text-label-md: 0.875rem;       /* 14px */
+  --text-label-sm: 0.8125rem;      /* 13px */
+  --text-micro: 0.75rem;           /* 12px — uniquement nav compacte */
+
+  /* Espacements (rythme 8px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Rayons */
+  --radius-sm: 8px;
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Élévation (ombres douces diffuses) */
+  --shadow-xs: 0 1px 2px rgba(35, 49, 42, 0.04);
+  --shadow-card: 0 2px 12px rgba(35, 49, 42, 0.06);
+  --shadow-card-hover: 0 8px 24px rgba(35, 49, 42, 0.09);
+  --shadow-elevated: 0 12px 36px rgba(35, 49, 42, 0.12);
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --bottom-nav-height: 70px;
+  --topbar-height: 68px;
+  --container-max: 1120px;
+  --touch-target: 48px;
+
+  /* Mouvements */
+  --ease-state: 150ms ease-out;
+  --ease-enter: 240ms cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: 160ms cubic-bezier(0.3, 0, 1, 1);
+}

@@ -1,0 +1,405 @@
+/* ==========================================================================
+   PharmaGo — Layout Responsive unifié
+   Mobile (< 960px) : Topbar épurée + Bottom Navigation 5 onglets aérée
+   Desktop (>= 960px) : Sidebar persistante (260px) + Workspace centré
+   ========================================================================== */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Sidebar Desktop ---------- */
+.app-sidebar {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .app-shell {
+    flex-direction: row;
+  }
+
+  .app-sidebar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: var(--sidebar-width);
+    background-color: var(--color-surface-card);
+    border-inline-end: 1px solid var(--color-outline-soft);
+    padding: var(--space-6) var(--space-4);
+    z-index: 60;
+    gap: var(--space-6);
+  }
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-2);
+}
+
+.sidebar-brand img {
+  height: 40px;
+  width: auto;
+}
+
+.sidebar-brand-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-button);
+  color: var(--color-text-secondary);
+  font-size: var(--text-label-lg);
+  font-weight: 500;
+  transition: background-color var(--ease-state), color var(--ease-state);
+}
+
+.sidebar-link:hover {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.sidebar-link.is-active {
+  background-color: var(--color-soft-sage);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.sidebar-link.is-active .icon {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+  color: var(--color-primary);
+}
+
+.sidebar-link .badge-count {
+  margin-inline-start: auto;
+}
+
+.sidebar-section-label {
+  padding: var(--space-3) var(--space-3) var(--space-1);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-outline-soft);
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border-radius: var(--radius-button);
+  transition: background-color var(--ease-state);
+}
+
+.sidebar-user:hover {
+  background-color: var(--color-surface);
+}
+
+.sidebar-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-soft-sage);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--text-label-md);
+  flex-shrink: 0;
+}
+
+/* ---------- Zone Principale ---------- */
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(var(--bottom-nav-height) + var(--space-6));
+}
+
+.app-main.has-sticky-bar {
+  padding-bottom: calc(var(--bottom-nav-height) + 92px);
+}
+
+.app-main.no-bottom-nav {
+  padding-bottom: var(--space-8);
+}
+
+.app-main.no-bottom-nav.has-sticky-bar {
+  padding-bottom: 108px;
+}
+
+@media (min-width: 960px) {
+  .app-main {
+    margin-inline-start: var(--sidebar-width);
+    padding-bottom: var(--space-10);
+  }
+  .app-main.has-sticky-bar,
+  .app-main.no-bottom-nav.has-sticky-bar {
+    padding-bottom: var(--space-10);
+  }
+}
+
+.app-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-5);
+}
+
+@media (min-width: 960px) {
+  .app-container {
+    padding: var(--space-8);
+  }
+}
+
+.app-container-narrow {
+  max-width: 720px;
+}
+
+/* ---------- En-tête de page ---------- */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.page-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.page-header-titles {
+  min-width: 0;
+}
+
+.page-breadcrumb {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .page-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-label-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-2);
+  }
+  .page-breadcrumb a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+}
+
+/* ---------- Barre d'en-tête section ---------- */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--text-label-md);
+  font-weight: 600;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.section-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Grilles responsives ---------- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.grid-2-fixed {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .grid-2-fixed {
+    gap: var(--space-4);
+  }
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Split principal + panneau latéral sur desktop */
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  .split-layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+    align-items: start;
+  }
+  .split-layout-equal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* ---------- Barre d'action fixe mobile (above bottom nav) ---------- */
+.sticky-action-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: var(--bottom-nav-height);
+  z-index: 50;
+  padding: var(--space-3) var(--space-5);
+  background: linear-gradient(to top, var(--color-surface) 78%, rgba(248, 245, 240, 0));
+}
+
+.sticky-action-bar.at-bottom {
+  bottom: 0;
+  padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+}
+
+@media (min-width: 960px) {
+  .sticky-action-bar {
+    position: static;
+    padding: 0;
+    background: none;
+    margin-top: var(--space-4);
+  }
+}
+
+/* ---------- Bottom Navigation Mobile ---------- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  inset-inline: 0;
+  z-index: 80;
+  height: var(--bottom-nav-height);
+  background-color: var(--color-surface-card);
+  border-top: 1px solid var(--color-outline-soft);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  padding: 6px 6px max(8px, env(safe-area-inset-bottom));
+  box-shadow: 0 -2px 14px rgba(35, 49, 42, 0.05);
+}
+
+@media (min-width: 960px) {
+  .bottom-nav {
+    display: none;
+  }
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 2px 2px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  transition: color var(--ease-state);
+}
+
+.bottom-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  transition: background-color var(--ease-state);
+}
+
+.bottom-nav-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bottom-nav-item.is-active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.bottom-nav-item.is-active .bottom-nav-pill {
+  background-color: var(--color-soft-sage);
+}
+
+.bottom-nav-item.is-active .icon {
+  color: var(--color-primary);
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}

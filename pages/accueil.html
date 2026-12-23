@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accueil — PharmaGo</title>
+  <link rel="icon" type="image/png" href="../assets/img/logo-pharmago.png" />
+  <meta name="description" content="Tableau de bord patient PharmaGo : recherchez un médicament, scannez une ordonnance, suivez vos réservations et trouvez les pharmacies proches." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,450,0..1,0&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+
+    <main class="app-main">
+      <div class="app-container stack-lg">
+        <!-- En-tête accueil -->
+        <header class="page-header" style="margin-bottom:0;">
+          <div class="page-header-titles">
+            <div class="location-pill">
+              <span class="icon">location_on</span>
+              <span id="user-location">Alger Centre · 16000</span>
+            </div>
+            <h1 class="t-display"><span data-i18n="home.greeting">Bonjour,</span> <span id="user-firstname">Amine</span></h1>
+          </div>
+
+          <a href="notifications.html" class="icon-btn" id="home-notif-btn" aria-label="Notifications">
+            <span class="icon icon-lg">notifications</span>
+            <span class="notif-dot" id="home-notif-dot" hidden></span>
+          </a>
+        </header>
+
+        <!-- Barre de recherche vers recherche.html -->
+        <form id="home-search-form" class="search-bar" role="search">
+          <span class="icon icon-lg">search</span>
+          <input id="home-search-input" type="search" data-i18n-placeholder="home.search_ph" placeholder="Rechercher un médicament (ex. Doliprane 1000)" aria-label="Rechercher un médicament" />
+          <button type="submit" class="btn btn-primary btn-sm" id="home-search-submit">Rechercher</button>
+        </form>
+
+        <!-- Accès rapides -->
+        <section class="grid-2-fixed" aria-label="Actions rapides">
+          <a href="scan-ordonnance.html" class="quick-action-card quick-action-sage" id="quick-scan">
+            <span class="quick-action-icon">
+              <span class="icon icon-lg">document_scanner</span>
+            </span>
+            <span class="t-title" data-i18n="home.scan">Scanner une ordonnance</span>
+          </a>
+
+          <a href="pharmacies-de-garde.html" class="quick-action-card quick-action-nude" id="quick-guard">
+            <span class="quick-action-icon">
+              <span class="icon icon-lg">nights_stay</span>
+            </span>
+            <span class="t-title" data-i18n="home.guard">Pharmacies de garde</span>
+          </a>
+        </section>
+
+        <!-- Grille principale responsive (Desktop 2 colonnes / Mobile empilé) -->
+        <div class="split-layout">
+          <!-- Réservation en cours -->
+          <section aria-labelledby="heading-current-res">
+            <div class="section-header">
+              <h2 id="heading-current-res" class="t-headline-md" data-i18n="home.current_res">Réservation en cours</h2>
+              <a href="reservations.html" class="section-link" id="home-see-all-res" data-i18n="action.see_all">Tout voir</a>
+            </div>
+            <div id="active-reservation-slot"></div>
+
+            <!-- Raccourci Carte Chifa sur desktop / mobile -->
+            <div style="margin-top:var(--space-6);">
+              <div class="section-header">
+                <h2 class="t-headline-md">Carte Chifa numérique</h2>
+                <a href="carte-chifa.html" class="section-link">Ouvrir</a>
+              </div>
+              <a href="carte-chifa.html" class="card card-interactive flex-between" style="background-color:var(--color-surface-nude-soft);border-color:var(--color-surface-nude);" id="home-chifa-card">
+                <div class="flex-center" style="gap:var(--space-3);">
+                  <span class="feature-icon" style="background:#FFFFFF;"><span class="icon icon-lg">health_and_safety</span></span>
+                  <div>
+                    <div class="t-title">CNAS · Taux 80&nbsp;%</div>
+                    <div class="t-label-sm t-secondary" id="home-chifa-summary">Assuré principal + 2 ayants droit · Simulation</div>
+                  </div>
+                </div>
+                <span class="icon icon-md icon-flip-rtl" style="color:var(--color-primary);">chevron_right</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- Pharmacies à proximité -->
+          <section aria-labelledby="heading-nearby">
+            <div class="section-header">
+              <h2 id="heading-nearby" class="t-headline-md" data-i18n="home.nearby">Pharmacies à proximité</h2>
+              <a href="recherche.html?view=map" class="section-link" id="home-map-link">
+                <span class="icon icon-sm">map</span>
+                <span data-i18n="action.map">Carte</span>
+              </a>
+            </div>
+            <div id="nearby-pharmacies-list" class="stack"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <nav id="bottom-nav"></nav>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/pages/accueil.js"></script>
+</body>
+</html>
