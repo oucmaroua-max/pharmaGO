@@ -1,0 +1,3 @@
+Exportez depuis Figma (PNG 3x) avec ces noms :
+logo.png, banniere.png, pharmacie.png,
+doliprane1000.png, doliprane500.png, doliprane_sirop.png
