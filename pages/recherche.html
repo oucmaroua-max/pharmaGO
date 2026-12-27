@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recherche médicaments — PharmaGo</title>
+  <link rel="icon" type="image/png" href="../assets/img/logo-pharmago.png" />
+  <meta name="description" content="Recherchez la disponibilité de vos médicaments en pharmacie à Alger en vue Liste ou Carte interactive." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,450,0..1,0&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+
+    <main class="app-main">
+      <div class="app-container stack-lg">
+        <!-- En-tête + Barre de recherche -->
+        <div class="stack">
+          <div class="page-breadcrumb">
+            <a href="accueil.html">Accueil</a>
+            <span>/</span>
+            <span>Recherche</span>
+          </div>
+
+          <div class="flex-center" style="gap:var(--space-2);min-width:0;width:100%;">
+            <a href="accueil.html" class="icon-btn" aria-label="Retour à l'accueil">
+              <span class="icon icon-md icon-flip-rtl">arrow_back</span>
+            </a>
+            <form id="search-form" class="search-bar" style="flex:1;min-width:0;" role="search">
+              <span class="icon icon-md">search</span>
+              <input id="search-input" type="search" placeholder="Nom du médicament (ex. Doliprane 1000)" aria-label="Rechercher un médicament" />
+              <button type="button" id="search-clear" class="icon-btn" style="width:36px;height:36px;border:0;box-shadow:none;" aria-label="Effacer">
+                <span class="icon icon-sm">close</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Suggestions rapides de médicaments -->
+          <div class="chips-row" id="med-suggestions" aria-label="Médicaments fréquents"></div>
+
+          <!-- Filtres + Sélecteur Liste / Carte -->
+          <div class="flex-between" style="flex-wrap:wrap;gap:var(--space-3);">
+            <div class="chips-row">
+              <button type="button" class="chip" id="filter-open" aria-pressed="false">
+                <span class="icon">schedule</span>
+                <span>Ouvert maintenant</span>
+              </button>
+              <button type="button" class="chip" id="filter-guard" aria-pressed="false">
+                <span class="icon">nights_stay</span>
+                <span>De garde</span>
+              </button>
+              <button type="button" class="chip" id="filter-available" aria-pressed="false">
+                <span class="icon">check_circle</span>
+                <span>Disponible uniquement</span>
+              </button>
+            </div>
+
+            <div class="segmented" role="tablist" aria-label="Mode d'affichage">
+              <button type="button" class="segmented-btn is-active" id="view-list-btn" role="tab" aria-selected="true">
+                <span class="icon icon-sm">view_list</span>
+                <span data-i18n="action.list">Liste</span>
+              </button>
+              <button type="button" class="segmented-btn" id="view-map-btn" role="tab" aria-selected="false">
+                <span class="icon icon-sm">map</span>
+                <span data-i18n="action.map">Carte</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Résumé des résultats -->
+        <div class="flex-between" style="flex-wrap:wrap;gap:var(--space-2);">
+          <div>
+            <h1 class="t-headline-lg" id="results-heading">4 pharmacies à Alger</h1>
+            <p class="t-label-md t-secondary" id="results-subheading">Disponibilité pour Doliprane 1000 mg</p>
+          </div>
+          <span class="t-label-sm t-muted">Triées par distance</span>
+        </div>
+
+        <!-- Vue Liste -->
+        <section id="results-list-view" class="grid-2" aria-label="Liste des pharmacies"></section>
+
+        <!-- Vue Carte interactive d'Alger -->
+        <section id="results-map-view" hidden aria-label="Carte des pharmacies à Alger">
+          <div class="alger-map" id="alger-map">
+            <svg class="map-roads" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,180 Q220,140 420,200 T800,150" fill="none" stroke="#FFFFFF" stroke-width="14" opacity="0.82"/>
+              <path d="M120,0 Q180,210 140,420" fill="none" stroke="#FFFFFF" stroke-width="11" opacity="0.72"/>
+              <path d="M380,0 Q360,180 480,420" fill="none" stroke="#FFFFFF" stroke-width="12" opacity="0.76"/>
+              <path d="M620,0 Q570,220 680,420" fill="none" stroke="#FFFFFF" stroke-width="9" opacity="0.68"/>
+              <path d="M0,300 Q340,260 800,320" fill="none" stroke="#FFFFFF" stroke-width="8" opacity="0.62"/>
+              <circle cx="370" cy="185" r="24" fill="#DCE8DF" opacity="0.7"/>
+              <circle cx="520" cy="275" r="30" fill="#DCE8DF" opacity="0.55"/>
+              <text x="155" y="128" fill="#6F7D75" font-size="13" font-family="Inter, sans-serif" font-weight="600">El Biar</text>
+              <text x="340" y="160" fill="#6F7D75" font-size="13" font-family="Inter, sans-serif" font-weight="600">Alger Centre</text>
+              <text x="200" y="280" fill="#6F7D75" font-size="13" font-family="Inter, sans-serif" font-weight="600">Sidi M'Hamed</text>
+              <text x="505" y="315" fill="#6F7D75" font-size="13" font-family="Inter, sans-serif" font-weight="600">Hydra</text>
+            </svg>
+            <div class="map-chip-top">
+              <span class="icon icon-sm" style="color:var(--color-primary);">location_on</span>
+              <span id="map-count-label">Alger Centre · 4 officines</span>
+            </div>
+            <div id="map-pins-layer"></div>
+            <div id="map-selected-card" class="map-selected-card" hidden></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <nav id="bottom-nav"></nav>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/pages/recherche.js"></script>
+</body>
+</html>

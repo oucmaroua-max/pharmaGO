@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil — PharmaGo</title>
+  <link rel="icon" type="image/png" href="../assets/img/logo-pharmago.png" />
+  <meta name="description" content="Gérez votre profil patient PharmaGo, votre famille, vos pharmacies favorites, votre langue (FR/AR) et vos rappels." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,450,0..1,0&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/variables.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="../assets/css/layout.css" />
+  <link rel="stylesheet" href="../assets/css/pages.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar"></aside>
+
+    <main class="app-main">
+      <div class="app-container app-container-narrow stack-lg" style="max-width:860px;">
+        <header class="page-header" style="margin-bottom:0;">
+          <div>
+            <div class="page-breadcrumb">
+              <a href="accueil.html">Accueil</a>
+              <span>/</span>
+              <span>Profil</span>
+            </div>
+            <h1 class="t-headline-lg" data-i18n="profile.title">Mon profil</h1>
+          </div>
+          <a href="auth.html?mode=login" class="btn btn-outline btn-sm">
+            <span class="icon icon-sm">logout</span>
+            <span>Déconnexion</span>
+          </a>
+        </header>
+
+        <!-- Identité -->
+        <section class="card flex-between" style="flex-wrap:wrap;gap:var(--space-4);">
+          <div class="flex-center" style="gap:var(--space-4);">
+            <span class="feature-icon" style="width:62px;height:62px;border-radius:var(--radius-full);">
+              <span class="icon icon-xl">person</span>
+            </span>
+            <div class="stack-sm" style="gap:3px;">
+              <h2 class="t-headline-md" id="profile-name">Amine Benali</h2>
+              <p class="t-label-md t-secondary tabular-nums" id="profile-meta">05 50 12 34 56 · Alger Centre</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" id="profile-edit-btn">
+            <span class="icon icon-sm">edit</span>
+            <span>Modifier</span>
+          </button>
+        </section>
+
+        <div class="split-layout-equal split-layout">
+          <!-- Famille & Favoris -->
+          <section class="stack">
+            <div class="card card-nude stack" style="background-color:var(--color-surface-nude-soft);border-color:var(--color-surface-nude);">
+              <div class="flex-center" style="gap:var(--space-3);">
+                <span class="beneficiary-avatar"><span class="icon icon-lg">family_restroom</span></span>
+                <div>
+                  <h2 class="t-title">Famille et rappels</h2>
+                  <p class="t-label-sm t-secondary" id="profile-family-summary">2 bénéficiaires enregistrés · Rappels de renouvellement actifs.</p>
+                </div>
+              </div>
+              <a href="carte-chifa.html" class="btn btn-primary btn-full">Gérer ma famille</a>
+            </div>
+
+            <div class="card stack-sm">
+              <div class="flex-between">
+                <h2 class="t-title">Pharmacies favorites</h2>
+                <a href="recherche.html" class="section-link">Explorer</a>
+              </div>
+              <div id="profile-saved-pharmacies" class="stack-sm"></div>
+            </div>
+          </section>
+
+          <!-- Préférences & Confidentialité -->
+          <section class="card" style="padding:0;">
+            <div class="profile-row">
+              <div class="flex-center" style="gap:var(--space-3);">
+                <span class="icon icon-md" style="color:var(--color-primary);">translate</span>
+                <div>
+                  <div class="t-label-lg">Langue de l'application</div>
+                  <div class="t-label-sm t-muted">FR / AR (support RTL)</div>
+                </div>
+              </div>
+              <div class="lang-toggle" role="group" aria-label="Langue">
+                <button type="button" data-lang="fr" class="is-active">FR</button>
+                <button type="button" data-lang="ar">AR</button>
+              </div>
+            </div>
+
+            <div class="profile-row">
+              <div class="flex-center" style="gap:var(--space-3);">
+                <span class="icon icon-md" style="color:var(--color-primary);">notifications</span>
+                <div>
+                  <div class="t-label-lg">Rappels de retrait</div>
+                  <div class="t-label-sm t-muted">Alerte avant l’expiration du délai</div>
+                </div>
+              </div>
+              <label class="switch" aria-label="Activer les rappels de retrait">
+                <input type="checkbox" id="profile-reminders-toggle" checked />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+
+            <div class="profile-row">
+              <a href="notifications.html" class="flex-between" style="width:100%;">
+                <div class="flex-center" style="gap:var(--space-3);">
+                  <span class="icon icon-md" style="color:var(--color-sage);">inbox</span>
+                  <span class="t-label-lg">Centre de notifications</span>
+                </div>
+                <span class="icon icon-md icon-flip-rtl" style="color:var(--color-text-muted);">chevron_right</span>
+              </a>
+            </div>
+
+            <div class="profile-row">
+              <button type="button" class="flex-center" id="profile-delete-btn" style="gap:var(--space-3);color:var(--color-out);width:100%;justify-content:flex-start;">
+                <span class="icon icon-md">delete_forever</span>
+                <span class="t-label-lg">Supprimer mes données</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <nav id="bottom-nav"></nav>
+  </div>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/pages/profil.js"></script>
+</body>
+</html>
